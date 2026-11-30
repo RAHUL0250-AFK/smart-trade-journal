@@ -239,6 +239,18 @@ h1{
 .workflow{
   display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
 }
+.pricing-card{max-width:600px;background:linear-gradient(145deg,rgba(123,92,255,.13),rgba(15,18,24,.96) 55%);border:1px solid #403565;border-radius:18px;padding:26px;box-shadow:0 20px 55px rgba(0,0,0,.22)}
+.pricing-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.pricing-top span{font-size:10px;color:#c7baff;background:#211a3b;border:1px solid #44346f;border-radius:999px;padding:6px 9px;font-weight:700}
+.pricing-price{display:flex;align-items:baseline;gap:7px;margin:8px 0 4px}
+.pricing-price strong{font-size:42px;letter-spacing:-2px}
+.pricing-price small{color:#929cad;font-size:12px}
+.pricing-note{color:#929cad;font-size:12px;line-height:1.6;margin:0 0 18px}
+.pricing-features{display:grid;grid-template-columns:1fr 1fr;gap:11px 16px;margin:18px 0 22px}
+.pricing-features span{font-size:12px;color:#d9deea}
+.pricing-features span:before{content:"✓";color:var(--green);margin-right:8px}
+.pricing-cta{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#7d5dff,#5d43e8);border:1px solid #7457ff;border-radius:10px;padding:12px 18px;font-size:12px;font-weight:700;color:#fff}
+@media(max-width:580px){.pricing-features{grid-template-columns:1fr}}
 .step{
   position:relative;background:#0e1117;border:1px solid #232833;border-radius:14px;padding:18px;
 }
@@ -323,6 +335,7 @@ h1{
   <nav class="nav">
     <a href="#features">Features</a>
     <a href="#workflow">How it works</a>
+    <a href="#pricing">Pricing</a>
     <a href="#analytics">Analytics</a>
     <a href="#journal">Journal</a>
   </nav>
@@ -336,7 +349,7 @@ h1{
   <main class="main">
     <section class="hero">
       <div>
-        <span class="eyebrow"><i></i> MT5-powered trading journal • Public Beta</span>
+        <span class="eyebrow"><i></i> MT5-powered trading journal</span>
         <h1>Trade less blindly. <span class="gradient">Learn from every trade.</span></h1>
         <p>
           Smart Trade Journal connects your MT5 trading activity with a clean dashboard,
@@ -344,7 +357,7 @@ h1{
           what is working, what is costing you money, and how your trading changes over time.
         </p>
         <div class="hero-actions">
-          <a class="btn primary" href="signup.html">Create free account →</a>
+          <a class="btn primary" href="signup.html">Get started →</a>
           <a class="btn" href="login.html">I already have an account</a>
         </div>
         <div class="trust">
@@ -453,6 +466,31 @@ h1{
     </section>
 
 
+    <section class="section" id="pricing">
+      <div class="section-head">
+        <div>
+          <h2>Simple, transparent pricing.</h2>
+          <p>One straightforward monthly plan for your MT5 trading journal and performance workspace.</p>
+        </div>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-top"><strong>Smart Trade Journal</strong><span>MONTHLY PLAN</span></div>
+        <div class="pricing-price"><strong>₹199</strong><small>/ month</small></div>
+        <p class="pricing-note">Get access to your private trading journal after connecting your MT5 account and activating your subscription.</p>
+        <div class="pricing-features">
+          <span>MT5 broker account support</span>
+          <span>Multiple MT5 accounts</span>
+          <span>Automatic MT5 Service sync</span>
+          <span>Performance analytics</span>
+          <span>Trade history and reports</span>
+          <span>Trading calendar and journal</span>
+          <span>Strategy tracking and trade replay</span>
+          <span>Private customer workspace</span>
+        </div>
+        <a class="pricing-cta" href="signup.html">Get started →</a>
+      </div>
+    </section>
+
     <section class="section stj-faq" id="faq">
       <div class="section-head"><div><h2>MT5 Trading Journal FAQs.</h2><p>Quick answers about connecting MetaTrader 5 and reviewing your trading performance.</p></div></div>
       <div class="faq-list">
@@ -491,7 +529,7 @@ h1{
       <a class="access-btn primary" href="signup.html"><span>Create account</span><b>→</b></a>
       <a class="access-btn" href="login.html"><span>Log in</span><b>→</b></a>
       <a class="access-btn" href="#features"><span>Explore features</span><b>↓</b></a>
-      <a class="access-btn" href="signup.html"><span>Free Public Beta</span><b>₹0 →</b></a>
+      <a class="access-btn" href="#pricing"><span>Monthly Plan</span><b>₹199 →</b></a>
 
       <div class="access-divider"></div>
 
