@@ -917,31 +917,19 @@ window.stjAuthReady = (async () => {
     const preferredId = localStorage.getItem(preferredKey) || "";
     const { data: devices, error: devicesError } = await window.stjSupabase
       .from("ea_devices")
-      .select("id,account_id,broker_name,server,created_at")
+      .select("id,account_id,broker_name,server,is_active,created_at")
       .order("created_at", { ascending: false });
     if (devicesError) throw devicesError;
 
-    const deviceList = devices || [];
+    // MT5 pairing belongs to the user account, not to the browser or PC.
+    // A different computer must not need its own MT5 terminal or a fresh snapshot.
+    const deviceList = (devices || []).filter(item => item.is_active !== false);
     const device = deviceList.find(item => item.id === preferredId) || deviceList[0] || null;
     if (!device) {
       window.location.replace("connection-check.html");
       return false;
     }
     if (device.id !== preferredId) localStorage.setItem(preferredKey, device.id);
-
-    const { data: snapshots, error: snapshotError } = await window.stjSupabase
-      .from("mt5_account_snapshots")
-      .select("updated_at")
-      .eq("device_id", device.id)
-      .order("updated_at", { ascending: false })
-      .limit(1);
-    if (snapshotError) throw snapshotError;
-    const snapshotTime = snapshots?.[0]?.updated_at ? new Date(snapshots[0].updated_at).getTime() : 0;
-    const mt5Connected = snapshotTime > 0 && Number.isFinite(snapshotTime) && (Date.now() - snapshotTime) <= 90000;
-    if (!mt5Connected) {
-      window.location.replace("connection-check.html");
-      return false;
-    }
 
     const { data: subscriptions, error: subscriptionError } = await window.stjSupabase
       .from("user_subscriptions")
