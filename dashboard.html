@@ -1626,30 +1626,22 @@ window.stjAuthReady = (async () => {
 
 </div>
 
-<script>
-
-const activity = document.getElementById("activityDots");
-
-for(let i=0;i<168;i++){
-
-  const dot=document.createElement("div");
-  dot.className="dot";
-
-  if(
-    [47,48,69,70,71,72,73,74,75,76,93,94,95,96,97,98,99,100,101,102,121,122,123,124,125,126,127,128].includes(i)
-  ){
-    dot.classList.add("win");
-  }
-
-  if(
-    [68,77,78,103,104,129,130].includes(i)
-  ){
-    dot.classList.add("loss");
-  }
-
-  activity.appendChild(dot);
-}
-
+<script id="stj-dashboard-access-gate">
+window.stjDashboardAccessReady=(async function(){
+ try{
+  const {data:sd,error:se}=await window.stjSupabase.auth.getSession();
+  if(se||!sd.session){location.replace("login.html");return false;}
+  const {data:ud,error:ue}=await window.stjSupabase.auth.getUser();
+  if(ue||!ud.user){location.replace("login.html");return false;}
+  const {data:subs,error}=await window.stjSupabase.from("user_subscriptions").select("status,current_end,created_at").order("created_at",{ascending:false}).limit(1);
+  if(error)throw error;
+  const sub=subs&&subs[0]?subs[0]:null;
+  const end=sub&&sub.current_end?new Date(sub.current_end).getTime():0;
+  const active=String(sub&&sub.status||"").toLowerCase()==="active"&&Number.isFinite(end)&&end>Date.now();
+  if(!active){location.replace("settings.html#subscription");return false;}
+  document.documentElement.classList.remove("auth-checking");return true;
+ }catch(e){console.error("Dashboard subscription check failed:",e);location.replace("settings.html#subscription");return false;}
+})();
 </script>
 
 
