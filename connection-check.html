@@ -16,7 +16,7 @@
   <p style="margin:0;color:#aeb5c5;line-height:1.55">Dashboard access starts after your MT5 Service is live and your subscription is active.</p>
   <div class="step"><div class="num">1</div><div><strong>Open Broker Hub</strong><p>Generate your connection code there and pair your MT5 Service with this account.</p></div></div>
   <div class="step"><div class="num">2</div><div><strong>Run the SmartTradeJournal Service in MT5</strong><p>Use your SmartTradeJournalService v1.34 file in MQL5/Services, start the service, and keep MT5 running.</p></div></div>
-  <div class="step"><div class="num">3</div><div><strong>Wait for live data</strong><p>We check for a fresh account snapshot. A saved account record alone does not count as connected.</p></div></div>
+  <div class="step"><div class="num">3</div><div><strong>Wait for live data</strong><p>We check whether an active MT5 account is linked to your Smart Trade Journal profile.</p></div></div>
   <section class="status" id="connectionStatus" aria-live="polite">
     <strong id="connectionTitle">NOT CONNECTED</strong>
     <span id="connectionMessage">Checking your MT5 connection…</span>
@@ -25,7 +25,7 @@
     <a class="primary" href="broker-hub.html">Open Broker Hub</a>
     <button class="secondary" id="checkAgain" type="button">Check Again</button>
   </div>
-  <p class="hint">Connection is confirmed only when the latest MT5 account snapshot is no more than 90 seconds old. If you have not received the EA file or installation guide, contact smarttradejournal123@gmail.com.</p>
+  <p class="hint">Your linked account is checked online. You do not need MT5 installed on every computer where you sign in. If you have not received the EA file or installation guide, contact smarttradejournal123@gmail.com.</p>
 </main>
 <script>
 const SUPABASE_URL="https://vboelobxtkgewkwxllsq.supabase.co";
