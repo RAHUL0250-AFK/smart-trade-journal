@@ -404,7 +404,7 @@ body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--tex
         <div class="billing-note">
           <strong>Secure billing:</strong> Razorpay handles payment and recurring mandate authorization.
           Smart Trade Journal stores only subscription/payment status needed for access control.
-          This ₹1 plan is the live validation plan; after final testing we will switch the production plan to ₹299/month.
+          The current subscription is the ₹1/month test plan.
         </div>
       </section>
 
@@ -569,7 +569,7 @@ function paintSubscription(sub){
     sub?.razorpay_subscription_id || "—";
 
   if(status === "active"){
-    desc.textContent = "Your recurring subscription is verified and active. MT5 syncing is enabled.";
+    desc.textContent = "Your ₹1/month test subscription is verified and active.";
     subscribeBtn.style.display = "none";
     continueBtn.style.display = "none";
     document.getElementById("openDashboardBtn").style.display = "inline-block";
@@ -577,13 +577,13 @@ function paintSubscription(sub){
     document.getElementById("topPlanLabel").textContent = "Subscription Active";
   } else if(["created","pending"].includes(status) && sub?.short_url){
     document.getElementById("openDashboardBtn").style.display = "none";
-    desc.textContent = "Subscription created. Complete Razorpay authorization to activate MT5 syncing.";
+    desc.textContent = "₹1/month test subscription created. Complete Razorpay authorization to activate your plan.";
     subscribeBtn.style.display = "none";
     continueBtn.style.display = "inline-block";
     document.getElementById("profilePlanText").textContent = "Authorization Pending";
     document.getElementById("topPlanLabel").textContent = "Payment Pending";
   } else if(status === "authenticated"){
-    desc.textContent = "Razorpay authorization is complete. Waiting for the first successful payment and active subscription status. MT5 syncing is not enabled yet.";
+    desc.textContent = "Razorpay authorization is complete. Waiting for the first successful payment and active subscription status.";
     subscribeBtn.style.display = "none";
     continueBtn.style.display = "none";
     document.getElementById("profilePlanText").textContent = "Activation Pending";
@@ -595,7 +595,7 @@ function paintSubscription(sub){
       : status === "inactive"
         ? "No active subscription found for this account. Start a subscription to enable MT5 syncing."
         : `Your last subscription is ${status}. Start a new subscription to enable MT5 syncing.`;
-    subscribeBtn.textContent = expired ? "Renew ₹199/month" : "Subscribe ₹199/month";
+    subscribeBtn.textContent = expired ? "Renew ₹1/month" : "Subscribe ₹1/month";
     subscribeBtn.style.display = "inline-block";
     continueBtn.style.display = "none";
     document.getElementById("profilePlanText").textContent =
@@ -741,7 +741,7 @@ document.getElementById("subscribeBtn").addEventListener("click", async () => {
       key: created.key_id,
       subscription_id: created.subscription_id,
       name: "Smart Trade Journal",
-      description: "₹199/month subscription",
+      description: "₹1/month test subscription",
       prefill:{ email: session?.user?.email || created.user_email || "" },
       theme:{ color:"#8357ff" },
       handler: async function(response){
