@@ -911,7 +911,7 @@ window.stjAuthReady = (async () => {
       return false;
     }
 
-    // Access gate: dashboard opens only with a fresh MT5 snapshot and an active subscription.
+    // Access gate: dashboard opens with an active linked MT5 account and an active subscription.
     const user = userData.user;
     const preferredKey = `stj_active_mt5_device_${user.id}`;
     const preferredId = localStorage.getItem(preferredKey) || "";
