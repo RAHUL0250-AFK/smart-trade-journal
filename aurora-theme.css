@@ -47,3 +47,21 @@ a:hover{color:#91eaff}
 .stj-help-fab{background:linear-gradient(135deg,#5b7dff,#9b65ff 55%,#38d9e7)!important;box-shadow:0 12px 38px rgba(83,105,255,.36)!important}
 @media(prefers-reduced-motion:reduce){body:before,body:after{animation:none!important}*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 @media(max-width:800px){body:before,body:after{opacity:.13;filter:blur(55px)}}
+
+/* Slow moving light-wave atmosphere — subtle, low-opacity, non-distracting */
+body{
+ background-image:
+  linear-gradient(118deg,transparent 28%,rgba(61,190,255,.045) 43%,rgba(139,91,255,.075) 50%,rgba(63,229,226,.035) 57%,transparent 72%),
+  radial-gradient(ellipse at 12% 0%,rgba(75,91,220,.17),transparent 34%),
+  radial-gradient(ellipse at 88% 14%,rgba(0,205,220,.11),transparent 30%)!important;
+ background-size:220% 220%,100% 100%,100% 100%!important;
+ background-position:0% 50%,center,center!important;
+ background-attachment:fixed!important;
+ animation:stjMovingLightWaves 32s ease-in-out infinite alternate;
+}
+@keyframes stjMovingLightWaves{
+ 0%{background-position:0% 48%,center,center}
+ 50%{background-position:55% 52%,center,center}
+ 100%{background-position:100% 48%,center,center}
+}
+@media(prefers-reduced-motion:reduce){body{animation:none!important;background-position:center!important}}
