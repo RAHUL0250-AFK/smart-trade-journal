@@ -45,18 +45,15 @@ async function checkConnection(){
     if(userError||!userData.user){location.replace("login.html");return;}
     const key=`stj_active_mt5_device_${userData.user.id}`;
     const preferred=localStorage.getItem(key)||"";
-    const {data:devices,error:deviceError}=await sb.from("ea_devices").select("id,account_id,broker_name,server,created_at").order("created_at",{ascending:false});
+    const {data:devices,error:deviceError}=await sb.from("ea_devices").select("id,account_id,broker_name,server,is_active,created_at").order("created_at",{ascending:false});
     if(deviceError)throw deviceError;
-    const list=devices||[];
+    const list=(devices||[]).filter(x=>x.is_active!==false);
     const device=list.find(x=>x.id===preferred)||list[0]||null;
-    if(!device){message.textContent="MT5 account has not been paired yet. Open Broker Hub and generate your connection code.";return;}
+    if(!device){message.textContent="No active MT5 account is linked to this login. Open Broker Hub and connect your MT5 account.";return;}
     if(device.id!==preferred)localStorage.setItem(key,device.id);
-    const {data:snapshots,error:snapshotError}=await sb.from("mt5_account_snapshots").select("updated_at").eq("device_id",device.id).order("updated_at",{ascending:false}).limit(1);
-    if(snapshotError)throw snapshotError;
-    const updated=snapshots?.[0]?.updated_at?new Date(snapshots[0].updated_at).getTime():0;
-    const live=updated>0&&Number.isFinite(updated)&&(Date.now()-updated)<=90000;
-    if(!live){message.textContent="Account is paired, but no fresh MT5 data has arrived in the last 90 seconds. Keep MT5 Service running, then check again.";return;}
-    panel.className="status connected";title.textContent="CONNECTED";message.textContent=`${device.broker_name||device.server||"MT5"} is sending live data. Checking your subscription…`;
+    // Account connection is account-level, not tied to the computer used to log in.
+    // Do not block access because this browser/PC does not run MT5 or a snapshot is older than 90 seconds.
+    panel.className="status connected";title.textContent="ACCOUNT LINKED";message.textContent=device.broker_name||device.server||"MT5" + " account is linked to your profile. Checking your subscription…";
     const {data:subs,error:subError}=await sb.from("user_subscriptions").select("status,current_end,created_at").order("created_at",{ascending:false}).limit(1);
     if(subError)throw subError;
     const sub=subs?.[0]||null;const end=sub?.current_end?new Date(sub.current_end).getTime():0;
