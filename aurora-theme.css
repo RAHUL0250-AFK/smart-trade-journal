@@ -69,3 +69,36 @@ body{
 @media(prefers-reduced-motion:reduce){
  body{animation:none!important;background-position:center,center,center!important}
 }
+
+
+/* High-visibility light ribbons: layered above the page background, below content */
+body{position:relative;isolation:isolate;overflow-x:hidden!important}
+body:before{
+ content:""!important;position:fixed!important;pointer-events:none!important;
+ z-index:0!important;display:block!important;
+ width:155vw!important;height:62vh!important;left:-28vw!important;top:12vh!important;
+ border-radius:50%!important;filter:blur(42px)!important;opacity:.72!important;
+ background:linear-gradient(105deg,transparent 8%,rgba(28,190,255,.28) 27%,rgba(112,88,255,.34) 43%,rgba(55,224,220,.24) 57%,transparent 78%)!important;
+ transform:rotate(-13deg) translateX(-12vw);
+ animation:stjVisibleWave 13s ease-in-out infinite alternate!important;
+}
+body:after{
+ content:""!important;position:fixed!important;pointer-events:none!important;
+ z-index:0!important;display:block!important;
+ width:70vw!important;height:48vh!important;right:-18vw!important;bottom:2vh!important;
+ border-radius:50%!important;filter:blur(65px)!important;opacity:.48!important;
+ background:radial-gradient(ellipse,rgba(67,112,255,.34),rgba(0,215,224,.12) 45%,transparent 72%)!important;
+ animation:stjVisibleGlow 17s ease-in-out infinite alternate!important;
+}
+body>*{position:relative;z-index:1}
+@keyframes stjVisibleWave{
+ from{transform:rotate(-13deg) translate3d(-12vw,-2vh,0) scale(.94)}
+ to{transform:rotate(-13deg) translate3d(18vw,5vh,0) scale(1.08)}
+}
+@keyframes stjVisibleGlow{
+ from{transform:translate3d(0,0,0) scale(.9)}
+ to{transform:translate3d(-16vw,-8vh,0) scale(1.18)}
+}
+@media(prefers-reduced-motion:reduce){
+ body:before,body:after{animation:none!important}
+}
