@@ -252,7 +252,7 @@ async function redirectIfLoggedIn() {
 
     // Normal case: an already signed-in user opening login.html
     // is sent to the MT5 connection check.
-    location.href = "connection-check.html";
+    location.href = "dashboard.html";
   } catch (err) {
     try {
       await supabaseClient.auth.signOut({ scope: "local" });
@@ -289,7 +289,7 @@ form.addEventListener("submit", async e => {
 
   if (data.session) {
     showSuccess("Login successful. Checking MT5 connection...");
-    setTimeout(() => location.href = "connection-check.html", 500);
+    setTimeout(() => location.href = "dashboard.html", 500);
   }
 });
 
