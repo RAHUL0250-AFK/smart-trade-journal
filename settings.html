@@ -269,6 +269,12 @@ body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--tex
       return true;
     } catch (error) {
       console.error("Smart Trade Journal access check failed:", error);
+      // A temporary profile/subscription lookup failure must not trap a signed-in
+      // customer outside Settings or the renewal page.
+      if (isSettingsPage) {
+        document.documentElement.classList.remove("auth-checking");
+        return true;
+      }
       location.replace("connection-check.html");
       return false;
     }
@@ -636,7 +642,7 @@ function paintSubscription(sub){
       : status === "inactive"
         ? "No active subscription found for this account. Start a subscription to enable MT5 syncing."
         : `Your last subscription is ${status}. Start a new subscription to enable MT5 syncing.`;
-    subscribeBtn.textContent = expired ? "Renew ₹1/month (test plan)" : "Subscribe ₹1/month (test plan)";
+    subscribeBtn.textContent = expired ? "Renew ₹199/month" : "Subscribe ₹199/month";
     subscribeBtn.style.display = "inline-block";
     continueBtn.style.display = "none";
     document.getElementById("profilePlanText").textContent =
@@ -782,7 +788,7 @@ document.getElementById("subscribeBtn").addEventListener("click", async () => {
       key: created.key_id,
       subscription_id: created.subscription_id,
       name: "Smart Trade Journal",
-      description: "₹1/month live subscription test",
+      description: "₹199/month subscription",
       prefill:{ email: session?.user?.email || created.user_email || "" },
       theme:{ color:"#8357ff" },
       handler: async function(response){
