@@ -917,12 +917,11 @@ window.stjAuthReady = (async () => {
     const preferredId = localStorage.getItem(preferredKey) || "";
     const { data: devices, error: devicesError } = await window.stjSupabase
       .from("ea_devices")
-      .select("id,account_id,broker_name,server,is_active,created_at")
+      .select("id,account_id,broker_name,server,is_active,last_seen_at,created_at")
       .order("created_at", { ascending: false });
     if (devicesError) throw devicesError;
 
-    // MT5 pairing belongs to the user account, not to the browser or PC.
-    // A different computer must not need its own MT5 terminal or a fresh snapshot.
+    // Use the account-wide EA heartbeat, never the local computer/browser state.
     const deviceList = (devices || []).filter(item => item.is_active !== false);
     const device = deviceList.find(item => item.id === preferredId) || deviceList[0] || null;
     if (!device) {
@@ -930,6 +929,12 @@ window.stjAuthReady = (async () => {
       return false;
     }
     if (device.id !== preferredId) localStorage.setItem(preferredKey, device.id);
+    const lastSeen = device.last_seen_at ? new Date(device.last_seen_at).getTime() : 0;
+    const mt5Connected = lastSeen > 0 && Number.isFinite(lastSeen) && (Date.now() - lastSeen) <= 90000;
+    if (!mt5Connected) {
+      window.location.replace("connection-check.html");
+      return false;
+    }
 
     const { data: subscriptions, error: subscriptionError } = await window.stjSupabase
       .from("user_subscriptions")
