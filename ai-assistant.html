@@ -106,7 +106,7 @@ async function ask(text){
  errorBox.textContent="";addMessage("user",prompt);question.value="";send.disabled=true;send.textContent="Thinking…";
  const pending=addMessage("ai","Reviewing your request and available journal data…");
  try{
-  if(!currentSession){const s=await sb.auth.getSession();currentSession=s.data.session;}
+  const sessionResult=await sb.auth.getSession();currentSession=sessionResult.data.session;
   if(!currentSession)throw new Error("Session expired. Please sign in again.");
   const response=await fetch(AI_WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+currentSession.access_token},body:JSON.stringify({message:prompt,language:document.getElementById("language").value,device_id:document.getElementById("accountSelect").value||null})});
   const result=await response.json();
@@ -120,6 +120,7 @@ send.addEventListener("click",()=>ask(question.value));
 question.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ask(question.value);}});
 document.querySelectorAll("[data-prompt]").forEach(btn=>btn.addEventListener("click",()=>ask(btn.dataset.prompt)));
 document.getElementById("language").addEventListener("change",e=>localStorage.setItem("stj_ai_language",e.target.value));
+document.getElementById("accountSelect").addEventListener("change",e=>{if(currentUser&&e.target.value)localStorage.setItem("stj_active_mt5_device_"+currentUser.id,e.target.value);});
 document.getElementById("language").value=localStorage.getItem("stj_ai_language")||"Auto-detect";
 init().catch(e=>{errorBox.textContent=e.message||"Unable to load your account.";send.disabled=true;});
 </script>
