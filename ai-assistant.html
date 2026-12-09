@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Assistant | Smart Trade Journal</title>
+<link rel="stylesheet" href="aurora-theme.css?v=1.2">
+<style>
+:root{--ai-bg:#080b13;--ai-panel:rgba(17,22,37,.88);--ai-border:rgba(142,161,255,.16);--ai-muted:#9ba6bd;--ai-cyan:#59ddff;--ai-purple:#9b7bff}
+*{box-sizing:border-box}body{margin:0;background:var(--ai-bg);color:#f4f6ff;font-family:Inter,Arial,sans-serif;min-height:100vh}
+.ai-shell{min-height:100vh;display:grid;grid-template-columns:235px minmax(0,1fr)}
+.ai-sidebar{position:sticky;top:0;height:100vh;padding:24px 16px;border-right:1px solid var(--ai-border);background:rgba(7,10,18,.92);display:flex;flex-direction:column;gap:22px}
+.ai-brand{font-weight:800;font-size:17px;letter-spacing:.2px;background:linear-gradient(90deg,#60e6ff,#a68aff,#ff7ac8);-webkit-background-clip:text;background-clip:text;color:transparent;padding:8px}
+.ai-nav{display:grid;gap:7px}.ai-nav a{color:#aab4ca;text-decoration:none;padding:11px 12px;border-radius:10px;font-size:13px}.ai-nav a:hover,.ai-nav a.active{background:linear-gradient(100deg,rgba(81,116,255,.2),rgba(135,91,255,.13));color:#fff}
+.ai-side-note{margin-top:auto;color:#8994ab;font-size:11px;line-height:1.6;padding:12px;border:1px solid var(--ai-border);border-radius:12px}
+.ai-main{min-width:0;padding:30px clamp(16px,4vw,54px);max-width:1400px;width:100%;margin:auto}
+.ai-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:24px}.ai-eyebrow{color:var(--ai-cyan);font-size:11px;letter-spacing:1.8px;text-transform:uppercase;font-weight:800}.ai-head h1{font-size:clamp(27px,4vw,38px);margin:8px 0}.ai-head p{color:var(--ai-muted);font-size:13px;line-height:1.6;max-width:680px}
+.ai-status{border:1px solid var(--ai-border);border-radius:99px;padding:9px 13px;color:#b8c7e7;font-size:11px;white-space:nowrap}
+.ai-tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.ai-tools select{background:#101729;color:#eaf0ff;border:1px solid var(--ai-border);padding:10px 12px;border-radius:10px;min-width:170px}
+.ai-chat{height:min(62vh,660px);min-height:380px;border:1px solid var(--ai-border);border-radius:18px;background:linear-gradient(145deg,rgba(18,25,44,.92),rgba(12,16,29,.94));display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 70px rgba(0,0,0,.24)}
+.ai-messages{flex:1;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:15px}
+.msg{max-width:min(820px,92%);border:1px solid var(--ai-border);border-radius:15px;padding:14px 16px;line-height:1.65;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.msg.ai{align-self:flex-start;background:rgba(42,56,91,.32)}.msg.user{align-self:flex-end;background:linear-gradient(120deg,rgba(66,111,255,.27),rgba(135,83,255,.22));border-color:rgba(133,130,255,.28)}.msg small{display:block;color:var(--ai-cyan);font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.ai-compose{padding:15px;border-top:1px solid var(--ai-border);background:rgba(7,11,20,.55)}.ai-input-row{display:flex;gap:10px}.ai-input-row textarea{flex:1;resize:vertical;min-height:54px;max-height:150px;background:#0c1322;color:#fff;border:1px solid var(--ai-border);border-radius:12px;padding:14px;font:inherit;font-size:13px;outline:none}.ai-input-row textarea:focus{border-color:#758aff}.ai-send{border:0;border-radius:12px;padding:0 22px;background:linear-gradient(120deg,#4d8cff,#9065ff);color:white;font-weight:800;cursor:pointer}.ai-send:disabled{opacity:.5;cursor:wait}.ai-foot{color:#8792aa;font-size:10px;margin-top:9px;line-height:1.5}
+.ai-prompts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.ai-prompt{background:rgba(19,26,43,.75);border:1px solid var(--ai-border);color:#cbd5ec;border-radius:12px;padding:13px;text-align:left;cursor:pointer;font-size:11px;line-height:1.5}.ai-prompt:hover{border-color:rgba(97,204,255,.5);color:#fff}.ai-error{color:#ff9ca8;font-size:12px;margin:10px 2px;min-height:18px}
+@media(max-width:850px){.ai-shell{grid-template-columns:1fr}.ai-sidebar{position:relative;height:auto;padding:12px 14px;gap:10px}.ai-nav{display:flex;flex-wrap:wrap}.ai-nav a{padding:8px 10px}.ai-side-note{display:none}.ai-main{padding:20px 14px}.ai-prompts{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-chat{height:58vh;min-height:360px}}
+@media(max-width:480px){.ai-head{display:block}.ai-status{display:inline-block;margin-top:12px}.ai-input-row{flex-direction:column}.ai-send{padding:14px}.ai-prompts{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="ai-shell">
+<aside class="ai-sidebar">
+  <div class="ai-brand">SMART TRADE JOURNAL</div>
+  <nav class="ai-nav">
+    <a href="dashboard.html">▦ Dashboard</a>
+    <a href="analytics.html">▥ Analytics</a>
+    <a href="trade-history.html">↗ Trade History</a>
+    <a href="journal.html">✎ Journal</a>
+    <a href="broker-hub.html">▣ Broker Hub</a>
+    <a href="ai-assistant.html" class="active">✦ AI Assistant</a>
+    <a href="settings.html">⚙ Settings</a>
+  </nav>
+  <div class="ai-side-note">Your AI coach uses your signed-in account's journal data when available. It does not place trades or guarantee returns.</div>
+</aside>
+<main class="ai-main">
+  <header class="ai-head">
+    <div><div class="ai-eyebrow">Your personal trading coach</div><h1>AI Trading Assistant</h1><p>Review your trading behaviour, understand performance patterns, plan your trading day and improve your risk discipline — using your journal data when available.</p></div>
+    <div class="ai-status" id="accountStatus">● Checking account…</div>
+  </header>
+  <div class="ai-tools">
+    <select id="language" aria-label="Response language">
+      <option>Auto-detect</option><option>Hinglish</option><option>Hindi</option><option>English</option><option>Marathi</option><option>Gujarati</option><option>Bengali</option><option>Tamil</option><option>Telugu</option><option>Kannada</option><option>Malayalam</option><option>Punjabi</option><option>Urdu</option>
+    </select>
+    <select id="accountSelect" aria-label="MT5 account"><option value="">Loading MT5 accounts…</option></select>
+  </div>
+  <section class="ai-chat">
+    <div class="ai-messages" id="messages" aria-live="polite">
+      <div class="msg ai"><small>STJ AI COACH</small>Hey! 👋 I can help you review your trades, spot repeated mistakes, build a daily plan and understand risk management. Ask me anything. If your MT5 data is synced, I can use it in the review.</div>
+    </div>
+    <div class="ai-compose">
+      <div class="ai-input-row"><textarea id="question" placeholder="Ask about your trades, daily plan, risk, psychology or strategy…" rows="2"></textarea><button class="ai-send" id="send">Send ↗</button></div>
+      <div class="ai-foot">Educational support only — no guaranteed profit or automatic buy/sell signals. Your messages and trade context are sent to the Smart Trade Journal AI Worker for this response.</div>
+      <div class="ai-error" id="error" role="status"></div>
+    </div>
+  </section>
+  <div class="ai-prompts">
+    <button class="ai-prompt" data-prompt="Review my recent trades. What am I doing well and what should I improve?">📊 Review my recent trades</button>
+    <button class="ai-prompt" data-prompt="Create a practical trading plan for my next trading session using my journal history.">🗓️ Make my daily plan</button>
+    <button class="ai-prompt" data-prompt="Find patterns in my losses and identify possible repeated mistakes.">🔍 Find my repeated mistakes</button>
+    <button class="ai-prompt" data-prompt="Help me create a simple risk management checklist based on my trading history.">🛡️ Improve my risk management</button>
+  </div>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://vboelobxtkgewkwxllsq.supabase.co";
+const SUPABASE_KEY="sb_publishable_SKqSLtBziCxy7JRe4PdUeA_nZKRoO4i";
+const AI_WORKER_URL="https://stj-ai-assistant.rahulkumawatjp1.workers.dev/";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const messages=document.getElementById("messages"),question=document.getElementById("question"),send=document.getElementById("send"),errorBox=document.getElementById("error");
+let currentSession=null,currentUser=null;
+function addMessage(role,text){const node=document.createElement("div");node.className="msg "+role;const label=document.createElement("small");label.textContent=role==="user"?"YOU":"STJ AI COACH";const content=document.createElement("div");content.textContent=text;node.append(label,content);messages.appendChild(node);messages.scrollTop=messages.scrollHeight;return node;}
+async function init(){
+ const {data,error}=await sb.auth.getSession();
+ if(error||!data.session){location.replace("login.html");return;}
+ currentSession=data.session;
+ const {data:userData,error:userError}=await sb.auth.getUser();
+ if(userError||!userData.user){location.replace("login.html");return;}
+ currentUser=userData.user;
+ document.getElementById("accountStatus").textContent="● Signed in";
+ const {data:subs}=await sb.from("user_subscriptions").select("status,current_end,created_at").order("created_at",{ascending:false}).limit(1);
+ const sub=subs&&subs[0];const end=sub&&sub.current_end?Date.parse(sub.current_end):0;
+ if(!sub||String(sub.status||"").toLowerCase()!=="active"||!Number.isFinite(end)||end<=Date.now()){
+   document.getElementById("accountStatus").textContent="● Subscription required";
+   errorBox.textContent="AI Assistant requires an active subscription. Open Settings → Subscription to renew.";
+   send.disabled=true;return;
+ }
+ const {data:devices,error:deviceError}=await sb.from("ea_devices").select("id,account_id,server,broker_name,is_active,last_seen_at,created_at").order("created_at",{ascending:false});
+ const select=document.getElementById("accountSelect");select.innerHTML="";
+ const list=devices||[];
+ if(!list.length){select.add(new Option("No MT5 account — general AI help",""));return;}
+ const preferred=localStorage.getItem("stj_active_mt5_device_"+currentUser.id)||"";
+ list.forEach((d,i)=>select.add(new Option((d.broker_name||"MT5")+" · "+(d.server||"Account")+" · "+String(d.account_id||"").slice(-4),d.id)));
+ select.value=list.some(d=>String(d.id)===preferred)?preferred:String(list[0].id);
+}
+async function ask(text){
+ const prompt=String(text||"").trim();if(!prompt||send.disabled)return;
+ errorBox.textContent="";addMessage("user",prompt);question.value="";send.disabled=true;send.textContent="Thinking…";
+ const pending=addMessage("ai","Reviewing your request and available journal data…");
+ try{
+  if(!currentSession){const s=await sb.auth.getSession();currentSession=s.data.session;}
+  if(!currentSession)throw new Error("Session expired. Please sign in again.");
+  const response=await fetch(AI_WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+currentSession.access_token},body:JSON.stringify({message:prompt,language:document.getElementById("language").value,device_id:document.getElementById("accountSelect").value||null})});
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||"AI request failed.");
+  pending.lastChild.textContent=result.answer;
+  if(result.data_used){const note=document.createElement("div");note.style.cssText="margin-top:9px;color:#8e9bb6;font-size:10px";note.textContent="Context used: "+result.data_used.deals+" deal rows · "+result.data_used.journal_entries+" journal entries";pending.appendChild(note);}
+ }catch(e){pending.lastChild.textContent="I couldn't complete that request.";errorBox.textContent=e.message||"Please try again.";}
+ finally{send.disabled=false;send.textContent="Send ↗";question.focus();}
+}
+send.addEventListener("click",()=>ask(question.value));
+question.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ask(question.value);}});
+document.querySelectorAll("[data-prompt]").forEach(btn=>btn.addEventListener("click",()=>ask(btn.dataset.prompt)));
+document.getElementById("language").addEventListener("change",e=>localStorage.setItem("stj_ai_language",e.target.value));
+document.getElementById("language").value=localStorage.getItem("stj_ai_language")||"Auto-detect";
+init().catch(e=>{errorBox.textContent=e.message||"Unable to load your account.";send.disabled=true;});
+</script>
+</body></html>
